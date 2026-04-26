@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0c29"/>
+      <stop offset="50%" stop-color="#302b63"/>
+      <stop offset="100%" stop-color="#24243e"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f7971e"/>
+      <stop offset="100%" stop-color="#ffd200"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="400" fill="url(#bg)"/>
+
+  <!-- Decorative grid lines -->
+  <g opacity="0.08" stroke="#ffd200" stroke-width="1">
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="300" y1="0" x2="300" y2="400"/>
+    <line x1="600" y1="0" x2="600" y2="400"/>
+    <line x1="900" y1="0" x2="900" y2="400"/>
+  </g>
+
+  <!-- Left: scattered files (circles representing files flowing) -->
+  <g opacity="0.6">
+    <circle cx="180" cy="140" r="8" fill="#ff6b6b"/>
+    <circle cx="220" cy="180" r="10" fill="#4ecdc4"/>
+    <circle cx="160" cy="220" r="7" fill="#ffe66d"/>
+    <circle cx="240" cy="240" r="9" fill="#ff6b6b"/>
+    <circle cx="200" cy="280" r="8" fill="#4ecdc4"/>
+    <circle cx="140" cy="170" r="6" fill="#ffe66d"/>
+    <circle cx="260" cy="150" r="7" fill="#ff6b6b"/>
+  </g>
+
+  <!-- Flow arrows / funnel lines -->
+  <g stroke="url(#amber)" stroke-width="2" fill="none" opacity="0.4" stroke-dasharray="8,6">
+    <path d="M 280 140 Q 450 120, 520 190"/>
+    <path d="M 280 180 Q 450 170, 520 195"/>
+    <path d="M 280 220 Q 450 210, 520 200"/>
+    <path d="M 280 260 Q 450 250, 520 205"/>
+  </g>
+
+  <!-- Central funnel / sorting mechanism -->
+  <g transform="translate(520, 130)">
+    <!-- Funnel body -->
+    <path d="M 0 20 L 100 20 L 70 120 L 30 120 Z" fill="none" stroke="url(#amber)" stroke-width="3" filter="url(#glow)"/>
+    <path d="M 0 20 L 100 20 L 70 120 L 30 120 Z" fill="url(#amber)" opacity="0.1"/>
+    <!-- Gears / sorting slots inside funnel -->
+    <line x1="15" y1="45" x2="85" y2="45" stroke="#ffd200" stroke-width="2" opacity="0.5"/>
+    <line x1="22" y1="70" x2="78" y2="70" stroke="#ffd200" stroke-width="2" opacity="0.5"/>
+    <line x1="28" y1="95" x2="72" y2="95" stroke="#ffd200" stroke-width="2" opacity="0.5"/>
+    <!-- Gear icon -->
+    <circle cx="50" cy="70" r="12" fill="none" stroke="#ffd200" stroke-width="2"/>
+    <circle cx="50" cy="70" r="4" fill="#ffd200"/>
+    <line x1="50" y1="50" x2="50" y2="58" stroke="#ffd200" stroke-width="3"/>
+    <line x1="50" y1="82" x2="50" y2="90" stroke="#ffd200" stroke-width="3"/>
+    <line x1="30" y1="70" x2="38" y2="70" stroke="#ffd200" stroke-width="3"/>
+    <line x1="62" y1="70" x2="70" y2="70" stroke="#ffd200" stroke-width="3"/>
+    <line x1="36" y1="56" x2="42" y2="62" stroke="#ffd200" stroke-width="3"/>
+    <line x1="58" y1="78" x2="64" y2="84" stroke="#ffd200" stroke-width="3"/>
+    <line x1="64" y1="56" x2="58" y2="62" stroke="#ffd200" stroke-width="3"/>
+    <line x1="42" y1="78" x2="36" y2="84" stroke="#ffd200" stroke-width="3"/>
+  </g>
+
+  <!-- Right: organized folders -->
+  <g transform="translate(720, 100)">
+    <!-- Folder 1 -->
+    <path d="M 0 30 L 80 30 L 80 90 L 0 90 Z" fill="none" stroke="#4ecdc4" stroke-width="2.5" filter="url(#glow)"/>
+    <path d="M 0 30 L 25 10 L 55 10 L 80 30" fill="none" stroke="#4ecdc4" stroke-width="2.5"/>
+    <rect x="10" y="45" width="20" height="3" fill="#4ecdc4" opacity="0.6"/>
+    <rect x="10" y="55" width="40" height="3" fill="#4ecdc4" opacity="0.4"/>
+
+    <!-- Folder 2 -->
+    <g transform="translate(100, 40)">
+      <path d="M 0 30 L 80 30 L 80 90 L 0 90 Z" fill="none" stroke="#ff6b6b" stroke-width="2.5" filter="url(#glow)"/>
+      <path d="M 0 30 L 25 10 L 55 10 L 80 30" fill="none" stroke="#ff6b6b" stroke-width="2.5"/>
+      <rect x="10" y="45" width="20" height="3" fill="#ff6b6b" opacity="0.6"/>
+      <rect x="10" y="55" width="40" height="3" fill="#ff6b6b" opacity="0.4"/>
+    </g>
+
+    <!-- Folder 3 -->
+    <g transform="translate(50, 110)">
+      <path d="M 0 30 L 80 30 L 80 90 L 0 90 Z" fill="none" stroke="#ffe66d" stroke-width="2.5" filter="url(#glow)"/>
+      <path d="M 0 30 L 25 10 L 55 10 L 80 30" fill="none" stroke="#ffe66d" stroke-width="2.5"/>
+      <rect x="10" y="45" width="20" height="3" fill="#ffe66d" opacity="0.6"/>
+      <rect x="10" y="55" width="40" height="3" fill="#ffe66d" opacity="0.4"/>
+    </g>
+  </g>
+
+  <!-- Flow lines from funnel to folders -->
+  <g stroke="url(#amber)" stroke-width="2" fill="none" opacity="0.35" stroke-dasharray="6,4">
+    <path d="M 600 250 Q 650 200, 720 180"/>
+    <path d="M 610 260 Q 680 260, 750 220"/>
+    <path d="M 590 270 Q 640 320, 720 340"/>
+  </g>
+
+  <!-- Title text rendered as paths (no font dependency) -->
+  <!-- fileflow -->
+  <g transform="translate(80, 320)" fill="#ffffff" opacity="0.95">
+    <text x="0" y="0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="52" font-weight="bold" letter-spacing="2">fileflow</text>
+  </g>
+
+  <!-- Subtitle -->
+  <g transform="translate(80, 360)" fill="#ffd200" opacity="0.8">
+    <text x="0" y="0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" letter-spacing="1">Declarative file organizer — sort by rules, not by hand</text>
+  </g>
+
+  <!-- Small decorative corner accent -->
+  <g opacity="0.3">
+    <rect x="1140" y="20" width="30" height="4" fill="#ffd200"/>
+    <rect x="1156" y="20" width="4" height="30" fill="#ffd200"/>
+  </g>
+</svg>
